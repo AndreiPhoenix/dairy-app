@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ежедневник</title>
+  
+  <!-- Стили flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth">
+    <h1>📔 Мой ежедневник</h1>
+    <form id="auth-form" data-mode="login">
+      <input type="email" id="email" placeholder="Email" required autocomplete="username">
+      <input type="password" id="password" placeholder="Пароль" required autocomplete="current-password">
+      <div class="auth-btns">
+        <button type="submit" id="btn-submit">Войти</button>
+        <button type="button" id="btn-register">Регистрация</button>
+      </div>
+    </form>
+    <p id="auth-error" class="error"></p>
+  </div>
+
+  <div id="app-screen" class="app hidden">
+    <header>
+      <h1>📔 Ежедневник</h1>
+      <button id="btn-logout" class="secondary">Выйти</button>
+    </header>
+
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="🔍 Поиск задач...">
+      <select id="filter-category"><option value="">Все категории</option></select>
+      <select id="filter-priority">
+        <option value="">Все приоритеты</option>
+        <option value="high">Высокий</option>
+        <option value="medium">Средний</option>
+        <option value="low">Низкий</option>
+      </select>
+      <select id="filter-done">
+        <option value="">Все</option>
+        <option value="false">Активные</option>
+        <option value="true">Выполненные</option>
+      </select>
+    </div>
+
+    <form id="task-form" class="task-form">
+      <input type="text" id="task-title" placeholder="Название задачи" required>
+      <input type="text" id="task-desc" placeholder="Описание">
+      <select id="task-category"></select>
+      <select id="task-priority">
+        <option value="high">🔴 Высокий</option>
+        <option value="medium" selected>🟡 Средний</option>
+        <option value="low">🟢 Низкий</option>
+      </select>
+
+      <!-- Поле даты для flatpickr (обычный input type="text") -->
+      <input type="text" id="task-due-date" placeholder="ДД.ММ.ГГГГ" title="Дата" autocomplete="off">
+      
+      <!-- Кастомные часы и минуты -->
+      <div class="custom-time">
+        <select id="task-due-hour" title="Часы"></select>
+        <span>:</span>
+        <select id="task-due-minute" title="Минуты"></select>
+      </div>
+
+      <button type="submit">+ Добавить</button>
+    </form>
+
+    <ul id="task-list" class="task-list"></ul>
+  </div>
+
+  <!-- Скрипт flatpickr -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
